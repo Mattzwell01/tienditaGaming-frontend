@@ -1,0 +1,33 @@
+/* Página "Nosotros". */
+
+.nosotros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.nosotros .bloque {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 28px;
+}
+
+.nosotros .bloque h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tema-primario);
+  margin-bottom: 10px;
+}
+
+.nosotros .bloque p {
+  color: var(--tema-texto-medio);
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .nosotros {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,238 @@
+/* Panel de administración (listado y formulario de producto).
+   Referencia: Admin.css */
+
+.admin-panel {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin-left: 0;
+  background-color: var(--tema-fondo);
+  min-height: calc(100vh - 76px);
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-lateral {
+  width: 250px;
+  flex-shrink: 0;
+  background-color: var(--tema-superficie);
+  border-right: 1px solid var(--tema-linea-suave);
+  padding: 25px 18px;
+}
+
+.admin-titulo {
+  color: var(--tema-primario);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.admin-titulo i,
+.admin-titulo svg,
+.admin-titulo span {
+  color: var(--tema-acento);
+  margin-right: 8px;
+}
+
+.admin-subtitulo {
+  color: var(--tema-texto-suave);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-enlace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tema-texto-medio);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.admin-enlace i {
+  width: 20px;
+}
+
+.admin-enlace:hover {
+  background-color: var(--tema-superficie-suave);
+  color: var(--tema-acento);
+}
+
+.admin-enlace.active {
+  background-color: var(--tema-acento);
+  color: #ffffff;
+}
+
+.admin-volver {
+  display: block;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--tema-linea-suave);
+  color: var(--tema-texto-suave);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.admin-volver:hover {
+  color: var(--tema-acento);
+}
+
+.admin-contenido {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 25px 40px 25px;
+}
+
+.admin-header {
+  border-bottom: 2px solid var(--tema-linea-suave);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+}
+
+.admin-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--tema-texto);
+  margin: 0;
+}
+
+.admin-header p {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+/* Tarjetas con los números del panel */
+.tarjetas-valor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.tarjeta-valor {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+  padding: 18px;
+  box-shadow: var(--tema-sombra);
+}
+
+.tarjeta-valor h6 {
+  color: var(--tema-texto-suave);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.tarjeta-valor .valor {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--tema-texto);
+  margin-top: 6px;
+}
+
+.tarjeta-valor .pie {
+  font-size: 12px;
+  color: var(--tema-texto-tenue);
+}
+
+.tarjeta-valor .valor.acento {
+  color: var(--tema-acento);
+}
+
+.tarjeta-valor .valor.primario {
+  color: var(--tema-primario);
+}
+
+.panel-tabla h3 {
+  font-size: 17px;
+  color: var(--tema-texto);
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.tabla-admin th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--tema-texto-suave);
+}
+
+.tabla-admin td {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.form-label-admin {
+  font-size: 13px;
+  color: var(--tema-texto-medio);
+  margin-bottom: 4px;
+}
+
+.marca-oculto {
+  display: inline-block;
+  background-color: var(--tema-acento-suave);
+  color: var(--tema-acento-oscuro);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--tema-radio-pill);
+  margin-left: 8px;
+}
+
+.detalle-pedido {
+  background-color: var(--tema-superficie-suave);
+  font-size: 13px;
+}
+
+.cargando {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+@media (max-width: 767px) {
+  .admin-panel {
+    flex-direction: column;
+  }
+
+  .admin-lateral {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--tema-linea-suave);
+  }
+
+  .admin-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .admin-enlace {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .admin-enlace i {
+    width: auto;
+    margin-right: 5px;
+  }
+
+  .admin-volver {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+
+  .admin-contenido {
+    padding: 15px;
+  }
+}

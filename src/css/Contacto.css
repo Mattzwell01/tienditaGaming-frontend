@@ -1,0 +1,26 @@
+/* Formulario de contacto. */
+
+.contacto {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 28px;
+  max-width: 680px;
+}
+
+.contacto h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.contacto .intro {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.contacto .campo {
+  margin-bottom: 16px;
+}

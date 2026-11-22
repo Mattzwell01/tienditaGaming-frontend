@@ -1,0 +1,342 @@
+/* ============================================================
+   TEMA VISUAL DE "LO QUIERES, TE LO VENDO"
+   ------------------------------------------------------------
+   Este es el archivo central de estilos del proyecto. Todos los
+   componentes y páginas usan estas variables, así que cambiar un
+   color acá cambia el tema completo.
+
+   Paleta: royalblue (principal) + crimson (acento).
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+  /* Colores principales */
+  --tema-primario: #4169e1;
+  --tema-primario-oscuro: #2f4fb3;
+  --tema-primario-suave: #eef2fd;
+  --tema-acento: #dc143c;
+  --tema-acento-oscuro: #a01b32;
+  --tema-acento-suave: #fdeaea;
+
+  /* Fondos y superficies */
+  --tema-fondo: #f4f5f9;
+  --tema-superficie: #ffffff;
+  --tema-superficie-suave: #f7f7fb;
+  --tema-linea: #dcdce6;
+  --tema-linea-suave: #e2e2ea;
+
+  /* Textos */
+  --tema-texto: #1b1b2f;
+  --tema-texto-medio: #55556a;
+  --tema-texto-suave: #77778a;
+  --tema-texto-tenue: #9999aa;
+
+  /* Estados */
+  --tema-exito: #1e9e63;
+  --tema-exito-suave: #e8f7ef;
+  --tema-exito-texto: #14653f;
+
+  /* Formas */
+  --tema-sombra: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --tema-sombra-media: 0 8px 24px rgba(27, 27, 47, 0.08);
+  --tema-radio: 8px;
+  --tema-radio-grande: 10px;
+  --tema-radio-pill: 20px;
+}
+
+/* ------------------------------------------------------------
+   BASE
+   ------------------------------------------------------------ */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--tema-fondo);
+  color: var(--tema-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--tema-texto);
+  font-weight: 600;
+}
+
+a {
+  color: var(--tema-primario);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--tema-primario-oscuro);
+}
+
+code {
+  color: var(--tema-acento);
+  background-color: var(--tema-acento-suave);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--tema-primario);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------
+   TARJETAS Y SUPERFICIES
+   ------------------------------------------------------------ */
+
+.card {
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+  box-shadow: var(--tema-sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tema-sombra-media);
+}
+
+.card-title {
+  color: var(--tema-texto);
+  font-weight: 600;
+}
+
+.list-group-item {
+  border-color: var(--tema-linea-suave);
+  color: var(--tema-texto-medio);
+}
+
+/* ------------------------------------------------------------
+   BOTONES
+   ------------------------------------------------------------ */
+
+.btn {
+  border-radius: var(--tema-radio);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--tema-primario);
+  --bs-btn-border-color: var(--tema-primario);
+  --bs-btn-hover-bg: var(--tema-primario-oscuro);
+  --bs-btn-hover-border-color: var(--tema-primario-oscuro);
+  --bs-btn-active-bg: var(--tema-primario-oscuro);
+  --bs-btn-active-border-color: var(--tema-primario-oscuro);
+  --bs-btn-disabled-bg: #9db2ea;
+  --bs-btn-disabled-border-color: #9db2ea;
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--tema-acento);
+  --bs-btn-border-color: var(--tema-acento);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--tema-acento-oscuro);
+  --bs-btn-hover-border-color: var(--tema-acento-oscuro);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tema-acento-oscuro);
+  --bs-btn-active-border-color: var(--tema-acento-oscuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: #e58599;
+  --bs-btn-disabled-border-color: #e58599;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--tema-acento);
+  --bs-btn-border-color: var(--tema-acento);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: var(--tema-acento);
+  --bs-btn-hover-border-color: var(--tema-acento);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tema-acento);
+  --bs-btn-active-border-color: var(--tema-acento);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tema-primario);
+  --bs-btn-border-color: var(--tema-primario);
+  --bs-btn-hover-bg: var(--tema-primario);
+  --bs-btn-hover-border-color: var(--tema-primario);
+  --bs-btn-active-bg: var(--tema-primario);
+  --bs-btn-active-border-color: var(--tema-primario);
+}
+
+/* ------------------------------------------------------------
+   FORMULARIOS
+   ------------------------------------------------------------ */
+
+.form-control,
+.form-select {
+  border-color: var(--tema-linea);
+  border-radius: var(--tema-radio);
+  color: var(--tema-texto);
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tema-primario);
+  box-shadow: 0 0 0 0.2rem rgba(65, 105, 225, 0.15);
+}
+
+.form-label {
+  color: var(--tema-texto-medio);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--tema-acento);
+}
+
+.invalid-feedback {
+  color: var(--tema-acento-oscuro);
+}
+
+/* ------------------------------------------------------------
+   TABLAS, BADGES Y AVISOS
+   ------------------------------------------------------------ */
+
+.table {
+  --bs-table-color: var(--tema-texto-medio);
+  color: var(--tema-texto-medio);
+}
+
+.table thead th {
+  color: var(--tema-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.table > :not(caption) > * > * {
+  border-bottom-color: var(--tema-linea-suave);
+}
+
+.badge {
+  font-weight: 500;
+}
+
+.alert {
+  border-radius: var(--tema-radio);
+  border-width: 1px;
+}
+
+.alert-success {
+  --bs-alert-bg: var(--tema-exito-suave);
+  --bs-alert-border-color: var(--tema-exito);
+  --bs-alert-color: var(--tema-exito-texto);
+}
+
+.alert-danger {
+  --bs-alert-bg: var(--tema-acento-suave);
+  --bs-alert-border-color: var(--tema-acento);
+  --bs-alert-color: var(--tema-acento-oscuro);
+}
+
+/* ------------------------------------------------------------
+   CLASES COMPARTIDAS DEL TEMA
+   ------------------------------------------------------------ */
+
+/* Etiqueta de categoría, redondeada como una pastilla. */
+.marca-categoria {
+  display: inline-block;
+  background-color: #eeeef5;
+  color: var(--tema-texto-medio);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: var(--tema-radio-pill);
+  text-transform: capitalize;
+}
+
+/* Caja de error y caja de confirmación. */
+.caja-error {
+  background-color: var(--tema-acento-suave);
+  border: 1px solid var(--tema-acento);
+  color: var(--tema-acento-oscuro);
+  padding: 10px 14px;
+  border-radius: var(--tema-radio);
+  font-size: 0.875rem;
+  margin-bottom: 15px;
+}
+
+.caja-ok {
+  background-color: var(--tema-exito-suave);
+  border: 1px solid var(--tema-exito);
+  color: var(--tema-exito-texto);
+  padding: 10px 14px;
+  border-radius: var(--tema-radio);
+  font-size: 0.875rem;
+  margin-bottom: 15px;
+}
+
+/* Panel blanco con sombra, usado por el admin y el carrito. */
+.panel-tabla {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+  padding: 20px;
+  box-shadow: var(--tema-sombra);
+  margin-bottom: 20px;
+}
+
+/* Texto que se está cargando o que está vacío. */
+.cargando {
+  color: var(--tema-texto-suave);
+  font-size: 0.875rem;
+  padding: 20px 0;
+}
+
+/* Botón sin fondo, solo ícono. */
+.boton-icono {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--tema-texto-suave);
+  font-size: 0.95rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.boton-icono:hover {
+  color: var(--tema-acento);
+  background-color: var(--tema-superficie-suave);
+}
+
+/* ------------------------------------------------------------
+   IMÁGENES DE PRODUCTO (las usa el componente ImagenProducto)
+   ------------------------------------------------------------ */
+
+.imagen-tarjeta {
+  height: 160px;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.imagen-producto {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.imagen-miniatura {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  vertical-align: middle;
+}

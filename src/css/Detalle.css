@@ -1,0 +1,77 @@
+/* Detalle de un producto. */
+
+.detalle-producto {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 28px;
+}
+
+.detalle-producto .imagen-detalle {
+  font-size: 4rem;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detalle-producto .imagen-detalle img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--tema-radio);
+}
+
+.detalle-producto .categoria {
+  display: inline-block;
+  background-color: #eeeef5;
+  color: var(--tema-texto-medio);
+  font-size: 12px;
+  text-transform: capitalize;
+  padding: 4px 12px;
+  border-radius: var(--tema-radio-pill);
+  margin-bottom: 10px;
+}
+
+.detalle-producto h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.detalle-producto .precio {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--tema-primario);
+  margin-bottom: 14px;
+}
+
+.detalle-producto .descripcion {
+  color: var(--tema-texto-medio);
+  margin-bottom: 12px;
+}
+
+.detalle-producto .stock {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.detalle-producto .stock.agotado {
+  color: var(--tema-acento);
+  font-weight: 500;
+}
+
+.detalle-producto .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .detalle-producto {
+    padding: 20px;
+  }
+}

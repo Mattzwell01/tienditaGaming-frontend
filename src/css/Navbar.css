@@ -1,0 +1,165 @@
+/* Barra de navegación y pie de página.
+   Referencia: Navbar.css */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--tema-superficie);
+  border-bottom: 1px solid var(--tema-linea);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--tema-primario);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--tema-acento);
+}
+
+.navbar {
+  flex: 1;
+  margin-left: 2rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--tema-texto-medio);
+  font-size: 14px;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--tema-acento);
+}
+
+.nav-links a.activo {
+  color: var(--tema-primario);
+  font-weight: 600;
+  border-bottom-color: var(--tema-primario);
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-bar {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tema-linea);
+  border-radius: var(--tema-radio);
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  width: 220px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar:focus {
+  border-color: var(--tema-primario);
+  box-shadow: 0 0 0 0.2rem rgba(65, 105, 225, 0.15);
+}
+
+.search-button,
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tema-texto);
+  position: relative;
+}
+
+.search-button:hover,
+.icon-button:hover {
+  color: var(--tema-acento);
+}
+
+.counter {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  color: #fff;
+  background-color: var(--tema-acento);
+}
+
+/* Pie de página */
+.pie-pagina {
+  background-color: var(--tema-texto);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 1.25rem 0;
+  margin-top: auto;
+}
+
+.pie-pagina .marca-pie {
+  color: #fff;
+  font-weight: 600;
+}
+
+.pie-pagina a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.pie-pagina a:hover {
+  color: var(--tema-acento);
+}
+
+@media (max-width: 900px) {
+  .search-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .navbar {
+    margin-left: 0.6rem;
+  }
+
+  .nav-links {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}

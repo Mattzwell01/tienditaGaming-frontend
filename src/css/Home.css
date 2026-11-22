@@ -1,0 +1,140 @@
+/* Página de inicio: portada con el tema de la tienda. */
+
+.portada {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.portada::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+
+}
+
+.portada .titulo {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--tema-texto);
+  margin-bottom: 16px;
+}
+
+.portada .titulo span {
+  color: var(--tema-primario);
+}
+
+.portada .bajada {
+  color: var(--tema-texto-medio);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.portada .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.portada .boton-primario {
+  background-color: var(--tema-primario);
+  color: #fff;
+  border: 1px solid var(--tema-primario);
+  padding: 12px 26px;
+  border-radius: var(--tema-radio);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.portada .boton-primario:hover {
+  background-color: var(--tema-primario-oscuro);
+  border-color: var(--tema-primario-oscuro);
+  color: #fff;
+}
+
+.portada .boton-secundario {
+  background-color: var(--tema-superficie);
+  color: var(--tema-acento);
+  border: 1px solid var(--tema-acento);
+  padding: 12px 26px;
+  border-radius: var(--tema-radio);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.portada .boton-secundario:hover {
+  background-color: var(--tema-acento);
+  color: #fff;
+}
+
+.portada .ilustracion {
+  font-size: 9rem;
+  line-height: 1;
+  text-align: center;
+  filter: drop-shadow(0 10px 20px rgba(27, 27, 47, 0.12));
+}
+
+/* Franjas de beneficios */
+.franjas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.franja {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+  padding: 18px;
+  box-shadow: var(--tema-sombra);
+}
+
+.franja .icono {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.franja h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.franja p {
+  color: var(--tema-texto-suave);
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .portada {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .portada .acciones {
+    justify-content: center;
+  }
+
+  .portada .ilustracion {
+    font-size: 6rem;
+    order: -1;
+  }
+}

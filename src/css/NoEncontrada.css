@@ -1,0 +1,29 @@
+/* Página de error 404. */
+
+.no-encontrada {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.no-encontrada .codigo {
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tema-primario);
+  margin-bottom: 8px;
+}
+
+.no-encontrada h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.no-encontrada p {
+  color: var(--tema-texto-suave);
+  margin-bottom: 22px;
+}
