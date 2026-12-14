@@ -1,0 +1,61 @@
+/* Formulario de registro de usuario. */
+
+.registro {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 28px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.registro .encabezado {
+  margin-bottom: 22px;
+}
+
+.registro h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.registro .intro {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.registro .campo {
+  margin-bottom: 4px;
+}
+
+.registro .ayuda {
+  color: var(--tema-texto-tenue);
+  font-size: 0.78rem;
+}
+
+.registro .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+@media (max-width: 700px) {
+  .registro {
+    padding: 20px 16px;
+  }
+
+  .registro h1 {
+    font-size: 21px;
+  }
+
+  .registro .acciones {
+    flex-direction: column;
+  }
+
+  .registro .acciones .btn {
+    width: 100%;
+  }
+}

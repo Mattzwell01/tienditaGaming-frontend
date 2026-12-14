@@ -98,6 +98,45 @@
   color: var(--tema-acento);
 }
 
+/* Sesión: nombre del usuario y botón de salida, o enlaces de acceso */
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sesion-nombre {
+  font-size: 0.82rem;
+  color: var(--tema-texto-medio);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sesion-salir {
+  background: none;
+  border: 1px solid var(--tema-linea);
+  border-radius: var(--tema-radio);
+  color: var(--tema-texto-medio);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 3px 9px;
+  transition: all 0.2s ease;
+}
+
+.sesion-salir:hover {
+  border-color: var(--tema-acento);
+  color: var(--tema-acento);
+}
+
+.sesion-entrar {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .counter {
   position: absolute;
   top: -5px;

@@ -1,16 +1,30 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 
+import { useSesion } from './SesionProveedor.jsx'
+import { cerrarSesionRemoto } from '../servicios/auth.js'
 import '../css/Navbar.css'
 
 export default function BarraNavegacion({ unidadesEnCarrito }) {
   const [busqueda, setBusqueda] = useState('')
   const navegar = useNavigate()
+  const { sesion, salir, esAdmin } = useSesion()
 
   function buscar(evento) {
     evento.preventDefault()
     const texto = busqueda.trim()
     navegar(texto ? `/catalogo?buscar=${encodeURIComponent(texto)}` : '/catalogo')
+  }
+
+  // Cierra la sesión en el servidor y en el navegador.
+  async function cerrar() {
+    if (sesion?.token) {
+      await cerrarSesionRemoto(sesion.token)
+    }
+    // Salimos del panel antes de borrar la sesión: si no, el guard de rutas
+    // vuelve a mandar al login.
+    navegar('/')
+    salir()
   }
 
   return (
@@ -37,15 +51,22 @@ export default function BarraNavegacion({ unidadesEnCarrito }) {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/blogs" className={({ isActive }) => (isActive ? 'activo' : '')}>
+              Blog
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/contacto" className={({ isActive }) => (isActive ? 'activo' : '')}>
               Contacto
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/admin" className={({ isActive }) => (isActive ? 'activo' : '')}>
-              Administrar
-            </NavLink>
-          </li>
+          {esAdmin && (
+            <li>
+              <NavLink to="/admin" className={({ isActive }) => (isActive ? 'activo' : '')}>
+                Administrar
+              </NavLink>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -68,6 +89,26 @@ export default function BarraNavegacion({ unidadesEnCarrito }) {
           🛒
           <span className="counter">{unidadesEnCarrito}</span>
         </NavLink>
+
+        {sesion ? (
+          <div className="sesion">
+            <span className="sesion-nombre" title={sesion.correo}>
+              Hola, {sesion.nombre}
+            </span>
+            <button className="sesion-salir" onClick={cerrar}>
+              Salir
+            </button>
+          </div>
+        ) : (
+          <div className="sesion">
+            <NavLink to="/login" className="sesion-entrar">
+              Iniciar sesión
+            </NavLink>
+            <NavLink to="/registro" className="sesion-entrar">
+              Registrarse
+            </NavLink>
+          </div>
+        )}
       </div>
     </header>
   )

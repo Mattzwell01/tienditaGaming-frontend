@@ -27,4 +27,17 @@ export function rutaImagen(producto) {
   return valor
 }
 
+// Devuelve las imágenes del producto: la principal y las miniaturas de la
+// galería. Si el producto no trae galería, queda solo la imagen principal.
+export function galeriaDe(producto) {
+  const principal = producto?.imagen
+  const extra = (producto?.galeria ?? '')
+    .split(',')
+    .map((valor) => valor.trim())
+    .filter(Boolean)
+
+  const imagenes = [...new Set([principal, ...extra].filter(Boolean))]
+  return imagenes.map((imagen) => rutaImagen({ imagen })).filter(Boolean)
+}
+
 export const categorias = ['consola', 'periferico', 'videojuego']

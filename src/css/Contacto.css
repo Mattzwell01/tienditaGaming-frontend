@@ -24,3 +24,27 @@
 .contacto .campo {
   margin-bottom: 16px;
 }
+
+/* Contador de caracteres del mensaje. */
+.contacto .contador {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--tema-texto-suave);
+  text-align: right;
+}
+
+/* En pantallas chicas el formulario ocupa todo el ancho y baja el padding. */
+@media (max-width: 700px) {
+  .contacto {
+    padding: 20px 16px;
+  }
+
+  .contacto h1 {
+    font-size: 21px;
+  }
+
+  .contacto .intro {
+    font-size: 13px;
+  }
+}

@@ -122,6 +122,31 @@
   margin: 0;
 }
 
+/* Productos destacados de la portada */
+.destacados {
+  margin-top: 32px;
+}
+
+.destacados .encabezado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.destacados .encabezado h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.destacados .encabezado a {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
 @media (max-width: 900px) {
   .portada {
     grid-template-columns: 1fr;
@@ -136,5 +161,10 @@
   .portada .ilustracion {
     font-size: 6rem;
     order: -1;
+  }
+
+  .destacados .encabezado {
+    justify-content: center;
+    text-align: center;
   }
 }

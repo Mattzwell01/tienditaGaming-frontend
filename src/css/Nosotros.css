@@ -1,5 +1,21 @@
 /* Página "Nosotros". */
 
+.nosotros-encabezado {
+  margin-bottom: 22px;
+}
+
+.nosotros-encabezado h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.nosotros-encabezado p {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin: 0;
+}
+
 .nosotros {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -26,8 +42,128 @@
   margin: 0;
 }
 
+/* Etiquetas de tecnologías */
+.nosotros .tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.nosotros .tecnologias li {
+  background-color: var(--tema-primario-suave);
+  color: var(--tema-primario-oscuro);
+  border-radius: var(--tema-radio-pill);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+/* Bloque del equipo de desarrollo */
+.equipo {
+  margin-top: 32px;
+}
+
+.equipo .encabezado {
+  margin-bottom: 16px;
+}
+
+.equipo .encabezado h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.equipo .encabezado p {
+  color: var(--tema-texto-suave);
+  font-size: 14px;
+  margin: 0;
+}
+
+.equipo-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.desarrollador {
+  background-color: var(--tema-superficie);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio-grande);
+  box-shadow: var(--tema-sombra);
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.desarrollador:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tema-sombra-media);
+}
+
+.desarrollador .avatar {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tema-primario);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.desarrollador h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.desarrollador .rol {
+  display: inline-block;
+  color: var(--tema-acento);
+  background-color: var(--tema-acento-suave);
+  border-radius: var(--tema-radio-pill);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 3px 12px;
+  margin-bottom: 14px;
+}
+
+.desarrollador ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.desarrollador li {
+  color: var(--tema-texto-medio);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.desarrollador li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--tema-primario);
+}
+
 @media (max-width: 700px) {
   .nosotros {
     grid-template-columns: 1fr;
+  }
+
+  .nosotros-encabezado h1 {
+    font-size: 22px;
   }
 }

@@ -1,9 +1,16 @@
+import { equipo, tecnologias } from '../datos/equipo.js'
 import '../css/Nosotros.css'
 
 export default function Nosotros() {
   return (
     <>
-      <h1 className="h3 mb-3">Nosotros</h1>
+      <header className="nosotros-encabezado">
+        <h1>Nosotros</h1>
+        <p>
+          Somos el equipo detrás de <strong>GameStart</strong>, una tienda en línea de tecnología y
+          gaming con despacho a todo Chile.
+        </p>
+      </header>
 
       <div className="nosotros">
         <article className="bloque">
@@ -21,8 +28,35 @@ export default function Nosotros() {
             Este sitio es una aplicación de una sola página construida con React, React Router y
             React Bootstrap, conectada a una API REST hecha en Spring Boot con base de datos H2.
           </p>
+          <ul className="tecnologias">
+            {tecnologias.map((tecnologia) => (
+              <li key={tecnologia}>{tecnologia}</li>
+            ))}
+          </ul>
         </article>
       </div>
+
+      <section className="equipo">
+        <header className="encabezado">
+          <h2>Nuestro equipo</h2>
+          <p>Las personas que construyeron cada parte de la tienda.</p>
+        </header>
+
+        <div className="equipo-grilla">
+          {equipo.map((desarrollador) => (
+            <article
+              className="desarrollador"
+              key={`${desarrollador.nombre}-${desarrollador.rol}`}
+            >
+              <div className="avatar" aria-hidden="true">
+                {desarrollador.iniciales}
+              </div>
+              <h3>{desarrollador.nombre}</h3>
+              <span className="rol">{desarrollador.rol}</span>
+            </article>
+          ))}
+        </div>
+      </section>
     </>
   )
 }

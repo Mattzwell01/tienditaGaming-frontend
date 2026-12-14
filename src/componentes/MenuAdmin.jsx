@@ -21,6 +21,12 @@ export default function MenuAdmin() {
         <NavLink to="/admin/nuevo" className={clase}>
           <span aria-hidden="true"></span> Nuevo producto
         </NavLink>
+        <NavLink to="/admin/usuarios" end className={clase}>
+          <span aria-hidden="true"></span> Usuarios
+        </NavLink>
+        <NavLink to="/admin/usuarios/nuevo" className={clase}>
+          <span aria-hidden="true"></span> Nuevo usuario
+        </NavLink>
         <NavLink to="/catalogo" className={clase}>
           <span aria-hidden="true"></span> Ver tienda
         </NavLink>

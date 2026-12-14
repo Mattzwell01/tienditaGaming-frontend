@@ -236,3 +236,216 @@
     padding: 15px;
   }
 }
+
+/* ------------------------------------------------------------
+   USUARIOS DEL PANEL
+   ------------------------------------------------------------ */
+
+/* Pastilla del rol administrador dentro de la tabla */
+.rol-admin {
+  background-color: var(--tema-primario-suave);
+  color: var(--tema-primario-oscuro);
+  font-weight: 600;
+}
+
+/* Ficha del usuario: vista "mostrar" */
+.ficha-usuario {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.ficha-usuario .avatar {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tema-primario);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.ficha-usuario h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ficha-usuario .rol {
+  display: inline-block;
+  background-color: var(--tema-primario-suave);
+  color: var(--tema-primario-oscuro);
+  border-radius: var(--tema-radio-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 14px;
+  margin-bottom: 20px;
+}
+
+.ficha-usuario dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 20px;
+  text-align: left;
+  margin: 0;
+}
+
+.ficha-usuario dt {
+  color: var(--tema-texto-tenue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.ficha-usuario dd {
+  margin: 0;
+  color: var(--tema-texto);
+  font-size: 0.93rem;
+}
+
+.ficha-usuario .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .ficha-usuario dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .ficha-usuario dd {
+    margin-bottom: 10px;
+  }
+}
+
+/* Ficha del producto: vista "mostrar" */
+.ficha-producto {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.ficha-producto .ficha-imagen {
+  margin-bottom: 18px;
+}
+
+.ficha-producto .ficha-imagen > img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background-color: var(--tema-superficie-suave);
+  border: 1px solid var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+}
+
+/* Producto sin imagen: se avisa en vez de dejar la imagen rota del navegador. */
+.ficha-producto .imagen-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: var(--tema-texto-suave);
+  background-color: var(--tema-superficie-suave);
+  border: 1px dashed var(--tema-linea-suave);
+  border-radius: var(--tema-radio);
+}
+
+.ficha-producto .miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ficha-producto .miniatura {
+  width: 58px;
+  height: 58px;
+  padding: 2px;
+  background: var(--tema-superficie);
+  border: 1px solid var(--tema-linea);
+  border-radius: var(--tema-radio);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.ficha-producto .miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--tema-radio) - 2px);
+}
+
+.ficha-producto .miniatura:hover {
+  border-color: var(--tema-primario);
+}
+
+.ficha-producto .miniatura.activa {
+  border-color: var(--tema-primario);
+  box-shadow: 0 0 0 2px rgba(65, 105, 225, 0.2);
+}
+
+.ficha-producto h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ficha-producto .marca-categoria {
+  margin-bottom: 20px;
+}
+
+.ficha-producto dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 20px;
+  text-align: left;
+  margin: 0;
+}
+
+.ficha-producto dt {
+  color: var(--tema-texto-tenue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.ficha-producto dd {
+  margin: 0;
+  color: var(--tema-texto);
+  font-size: 0.93rem;
+}
+
+.ficha-producto .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .ficha-producto dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .ficha-producto dd {
+    margin-bottom: 10px;
+  }
+}

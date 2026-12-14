@@ -149,6 +149,15 @@ export default function Admin() {
                       <td className="text-end text-nowrap">
                         <Button
                           as={Link}
+                          to={`/admin/productos/${producto.id}`}
+                          size="sm"
+                          variant="outline-secondary"
+                          className="me-2"
+                        >
+                          Ver
+                        </Button>
+                        <Button
+                          as={Link}
                           to={`/admin/editar/${producto.id}`}
                           size="sm"
                           variant="outline-primary"

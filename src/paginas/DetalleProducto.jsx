@@ -6,10 +6,11 @@ import Col from 'react-bootstrap/Col'
 import Row from 'react-bootstrap/Row'
 import Spinner from 'react-bootstrap/Spinner'
 
-import { formatearPrecio } from '../datos/productos.js'
+import { formatearPrecio, galeriaDe } from '../datos/productos.js'
 import { mensajeDeError } from '../servicios/errores.js'
-import { obtenerProducto } from '../servicios/productos.js'
+import { listarProductos, obtenerProducto } from '../servicios/productos.js'
 import ImagenProducto from '../componentes/ImagenProducto.jsx'
+import TarjetaProducto from '../componentes/TarjetaProducto.jsx'
 import '../css/Detalle.css'
 
 export default function DetalleProducto({ onAgregar }) {
@@ -20,6 +21,12 @@ export default function DetalleProducto({ onAgregar }) {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
   const [noExiste, setNoExiste] = useState(false)
+
+  // Cantidad elegida y miniatura que se está viendo.
+  const [cantidad, setCantidad] = useState(1)
+  const [imagenActiva, setImagenActiva] = useState(0)
+  // Productos de la misma categoría, para la sección de relacionados.
+  const [relacionados, setRelacionados] = useState([])
 
   useEffect(() => {
     let ignorar = false
@@ -54,6 +61,31 @@ export default function DetalleProducto({ onAgregar }) {
     }
   }, [id])
 
+  // Los relacionados salen de la API: los productos de la misma categoría.
+  useEffect(() => {
+    if (!producto?.categoria) {
+      return
+    }
+    let ignorar = false
+
+    async function cargarRelacionados() {
+      try {
+        const datos = await listarProductos(producto.categoria)
+        if (!ignorar) {
+          setRelacionados(datos.filter((otro) => otro.id !== producto.id).slice(0, 4))
+        }
+      } catch {
+        // Si no se pueden cargar, la sección simplemente no se muestra.
+        if (!ignorar) setRelacionados([])
+      }
+    }
+
+    cargarRelacionados()
+    return () => {
+      ignorar = true
+    }
+  }, [producto])
+
   if (cargando) {
     return (
       <div className="text-center py-5">
@@ -86,44 +118,134 @@ export default function DetalleProducto({ onAgregar }) {
     )
   }
 
+  const galeria = galeriaDe(producto)
+  const imagenActual = galeria[imagenActiva] ?? producto.imagen
+  const sinStock = producto.stock === 0
+  const maximo = Math.max(1, producto.stock)
+
+  function cambiarCantidad(delta) {
+    setCantidad((actual) => Math.min(Math.max(1, actual + delta), maximo))
+  }
+
+  function escribirCantidad(valor) {
+    const numero = Number(valor)
+    if (Number.isNaN(numero) || numero < 1) {
+      setCantidad(1)
+      return
+    }
+    setCantidad(Math.min(numero, maximo))
+  }
+
   return (
-    <section className="detalle-producto">
-      <Row className="g-4">
-        <Col xs={12} md={5} className="imagen-detalle">
-          <ImagenProducto
-            producto={producto}
-            alt={producto.nombre}
-            className="img-fluid rounded"
-          />
-        </Col>
+    <>
+      <section className="detalle-producto">
+        <Row className="g-4">
+          <Col xs={12} md={5} className="imagen-detalle">
+            <ImagenProducto
+              producto={{ imagen: imagenActual }}
+              alt={producto.nombre}
+              className="img-fluid rounded"
+            />
 
-        <Col xs={12} md={7}>
-          <span className="categoria">{producto.categoria}</span>
-          <h1>{producto.nombre}</h1>
-          <p className="precio">{formatearPrecio(producto.precio)}</p>
-          <p className="descripcion">{producto.descripcion}</p>
-          <p className={`stock ${producto.stock > 0 ? '' : 'agotado'}`}>
-            {producto.stock > 0
-              ? `Quedan ${producto.stock} unidades disponibles.`
-              : 'Producto agotado por ahora.'}
-          </p>
+            {galeria.length > 1 && (
+              <div className="miniaturas" aria-label="Miniaturas del producto">
+                {galeria.map((imagen, indice) => (
+                  <button
+                    key={imagen}
+                    type="button"
+                    className={`miniatura ${indice === imagenActiva ? 'activa' : ''}`}
+                    onClick={() => setImagenActiva(indice)}
+                    aria-label={`Ver imagen ${indice + 1} de ${galeria.length}`}
+                  >
+                    <img src={imagen} alt={`${producto.nombre} - vista ${indice + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </Col>
 
-          <div className="acciones">
-            <Button
-              disabled={producto.stock === 0}
-              onClick={() => {
-                onAgregar(producto)
-                navegar('/carrito')
-              }}
-            >
-              Agregar y ver carrito
-            </Button>
-            <Button variant="outline-secondary" onClick={() => navegar(-1)}>
-              Volver
-            </Button>
-          </div>
-        </Col>
-      </Row>
-    </section>
+          <Col xs={12} md={7}>
+            <span className="categoria">{producto.categoria}</span>
+            <h1>{producto.nombre}</h1>
+            <p className="precio">{formatearPrecio(producto.precio)}</p>
+            <p className="descripcion">{producto.descripcion}</p>
+            <p className={`stock ${sinStock ? 'agotado' : ''}`}>
+              {sinStock
+                ? 'Producto agotado por ahora.'
+                : `Quedan ${producto.stock} unidades disponibles.`}
+            </p>
+
+            {!sinStock && (
+              <div className="selector-cantidad">
+                <span className="etiqueta">Cantidad</span>
+                <div className="controles">
+                  <button
+                    type="button"
+                    onClick={() => cambiarCantidad(-1)}
+                    disabled={cantidad <= 1}
+                    aria-label="Quitar una unidad"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    min="1"
+                    max={maximo}
+                    value={cantidad}
+                    onChange={(evento) => escribirCantidad(evento.target.value)}
+                    aria-label={`Cantidad de ${producto.nombre}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => cambiarCantidad(1)}
+                    disabled={cantidad >= maximo}
+                    aria-label="Agregar una unidad"
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="ayuda">
+                  {cantidad} {cantidad === 1 ? 'unidad' : 'unidades'} ·{' '}
+                  {formatearPrecio(producto.precio * cantidad)}
+                </span>
+              </div>
+            )}
+
+            <div className="acciones">
+              <Button
+                disabled={sinStock}
+                onClick={() => {
+                  onAgregar(producto, cantidad)
+                  navegar('/carrito')
+                }}
+              >
+                {sinStock ? 'Sin stock' : 'Agregar al carrito'}
+              </Button>
+              <Button variant="outline-secondary" onClick={() => navegar(-1)}>
+                Volver
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </section>
+
+      {relacionados.length > 0 && (
+        <section className="relacionados">
+          <header className="encabezado">
+            <h2>Productos relacionados</h2>
+            <Link to={`/catalogo?categoria=${encodeURIComponent(producto.categoria)}`}>
+              Ver todo en {producto.categoria.charAt(0).toUpperCase() + producto.categoria.slice(1)} →
+            </Link>
+          </header>
+          <Row xs={1} sm={2} lg={4} className="g-3">
+            {relacionados.map((otro) => (
+              <Col key={otro.id}>
+                <TarjetaProducto producto={otro} onAgregar={onAgregar} />
+              </Col>
+            ))}
+          </Row>
+        </section>
+      )}
+    </>
   )
 }
