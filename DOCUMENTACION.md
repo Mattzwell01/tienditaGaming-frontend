@@ -596,14 +596,3 @@ cada cuenta, sus métricas y el acceso al alta (`/admin/usuarios/nuevo`), a la e
 (`/admin/usuarios/editar/:id`) y a la ficha «mostrar» (`/admin/usuarios/:id`).
 
 ---
-
-## 11. Autores
-
-| Integrante | Responsabilidad |
-| --- | --- |
-| [Nombre Apellido] | Frontend: tienda, carrito y vistas públicas |
-| [Nombre Apellido] | Frontend: autenticación y panel de administración |
-| [Nombre Apellido] | Backend: API, modelo de datos y autenticación |
-
-> Los nombres quedan como marcador: se reemplazan en esta tabla y en
-> `src/datos/equipo.js` con los nombres reales del equipo.
