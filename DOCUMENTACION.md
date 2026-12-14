@@ -179,10 +179,10 @@ Los errores usan siempre el mismo formato JSON:
 - `401` → sesión inválida o ausente. `404` → recurso inexistente. `409` → conflicto
   (correo duplicado o stock insuficiente).
 
-> **Pendiente de seguridad**: hoy solo `/api/auth/yo` y `/api/auth/logout` validan el token.
-> Las rutas de escritura (`POST`, `PUT` y `DELETE` de productos y usuarios) todavía no exigen
-> sesión ni rol de administrador en el servidor; el bloqueo se aplica solo en la interfaz.
-> Ver el punto 3 de la sección 9.
+> **Permisos**: las rutas de escritura (`POST`, `PUT` y `DELETE` de productos) y todo
+> `/api/usuarios` exigen un token con rol `ADMIN`. Sin sesión responden 401 y con una sesión
+> de cliente responden 403 (ver `GuardAdmin` en el backend). El catálogo (`GET /api/productos`)
+> es público.
 
 ### 5.2 Modelo de datos
 
@@ -272,6 +272,12 @@ sequenceDiagram
 - El frontend guarda la sesión en `sessionStorage` (`lqtlv-sesion`) y la expone con el
   contexto `SesionProveedor`. `RutaProtegida` exige sesión abierta, rol `ADMIN` y valida
   el token contra `GET /api/auth/yo` antes de dejar entrar.
+- **El servidor también controla los permisos**: el interceptor `GuardAdmin` exige
+  `Authorization: Bearer <token>` con rol `ADMIN` en las rutas de escritura y en
+  `/api/usuarios` (401 si no hay sesión o el token expiró, 403 si el rol no es el
+  adecuado). El frontend manda el token en todas las peticiones gracias al interceptor de
+  `src/servicios/api.js`, así que el panel funciona sin cambios. El catálogo
+  (`GET /api/productos`) queda público a propósito.
 
 ### 5.4 Datos iniciales
 
@@ -387,12 +393,13 @@ de cliente desde el registro.
 
 ### 8.1 Pruebas automáticas (backend)
 
-`./mvnw test` → **7 pruebas, todas en verde**:
+`./mvnw test` → **15 pruebas, todas en verde**:
 
 | Prueba | Qué comprueba |
 | --- | --- |
 | `AuthServiceTest` (4) | Registro con correo duplicado, login con contraseña incorrecta, login correcto, búsqueda de sesión por token |
 | `TiendaServiceTest` (2) | Listado del catálogo, creación y validación de un producto |
+| `GuardAdminTest` (8) | El guard de administrador: catálogo público, escritura sin token (401), escritura con token de cliente (403), escritura con token de administrador (permitida), listado de usuarios protegido y token inválido rechazado |
 | `contextLoads` (1) | Arranque completo del contexto de Spring |
 
 ### 8.2 Verificación manual en navegador
@@ -405,6 +412,13 @@ en cada caso el resultado en pantalla, la petición de red y la consola:
 - Alta, edición, ficha "mostrar" y borrado de un producto; alta y edición de un usuario.
 - Envío del formulario de contacto: con datos inválidos **no** sale ninguna petición a la
   API; con datos válidos la API responde **201** y la base registra el mensaje.
+- Guard de administrador verificado por HTTP: `POST /api/productos` sin token → **401**,
+  con token de cliente → **403**, con token de administrador → **201**; `GET /api/usuarios`
+  sin token → **401**, con token de cliente → **403**, con token de administrador → **200**;
+  `GET /api/productos` → **200** sin token (el catálogo es público).
+- CRUD del panel en el navegador con el token automático: alta de un producto (201),
+  ficha "mostrar", edición (PUT) y borrado (DELETE); el token viaja en la cabecera
+  `Authorization` en todas las peticiones de escritura.
 - Corrección de un campo con error: el mensaje de error desaparece en el momento.
 - Consola del navegador sin errores ni advertencias en todas las vistas.
 
@@ -431,11 +445,10 @@ Deuda técnica conocida y planificada:
 1. **Hash SHA-256**: debe migrarse a BCrypt o Argon2 (requiere una dependencia nueva).
 2. **Sesiones en memoria**: al reiniciar el backend se pierden las sesiones abiertas; lo
    propio es una tabla de sesiones o JWT firmado.
-3. **Permisos solo en el frontend**: el guard `RutaProtegida` protege la interfaz, pero los
-   endpoints de escritura (`POST`, `PUT` y `DELETE` de productos y usuarios) **no validan el
-   token en el servidor**: un cliente anónimo podría llamarlos directamente. Falta un filtro
-   que exija `Authorization: Bearer <token>` con rol `ADMIN`, y conviene migrar a Spring
-   Security para reutilizar la gestión de contraseñas.
+3. **Permisos en un interceptor propio**: el guard del servidor (`GuardAdmin`) ya exige rol
+   `ADMIN` en las escrituras y en `/api/usuarios`, pero es código propio; lo propio es
+   migrar a Spring Security para reutilizar la gestión de contraseñas, los filtros y los
+   roles declarados con anotaciones.
 4. **Base H2 en memoria**: los datos se recrean en cada arranque; falta definir la base
    definitiva (PostgreSQL/MySQL) y las migraciones.
 5. **Sin proxy en Vite**: en producción `VITE_API_URL=/api` exige servir el backend bajo el
